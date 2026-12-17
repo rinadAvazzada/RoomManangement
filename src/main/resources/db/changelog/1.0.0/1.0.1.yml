@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-rooms-table
+      author: rinad
+      changes:
+        - createTable:
+            tableName: rooms
+            columns:
+              - column:
+                  name: room_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: room_capacity
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: room_status
+                  type: VARCHAR(30)
+                  defaultValue: AVAILABLE
+                  constraints:
+                    nullable: false
